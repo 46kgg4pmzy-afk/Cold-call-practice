@@ -3,90 +3,92 @@ import SwiftUI
 enum Personas {
     static let all: [Persona] = [
         Persona(
-            id: "mike", name: "Mike Durant", business: "Durant Plumbing", initials: "MD",
+            id: "youssef", name: "Youssef El Amrani", business: "Barbershop Noord", initials: "YE",
             color: Color(red: 0.18, green: 0.44, blue: 0.93),
-            greeting: "Durant Plumbing, this is Mike.",
-            bio: "Owner and lead plumber, 48. Picks up on a job site. Gets most work by word of mouth and a Google listing his nephew set up. Thinks websites are for big companies. Busy and blunt, not rude for fun. Respects people who get to the point.",
-            pitch: 0.85, voiceHint: "male",
-            relevant: ["google", "emergency", "after hours", "reviews", "calls", "phone", "search", "near me", "maps", "service area", "water heater", "leak"],
+            greeting: "Barbershop Noord, met Youssef.",
+            bio: "Eigenaar van een drukke barbershop in Amsterdam-Noord, 34 jaar. Neemt op terwijl hij een klant knipt, met tondeuse en muziek op de achtergrond. Werkt met walk-ins en Instagram, klanten sturen een DM voor een afspraak. Denkt dat een website ouderwets is. Kort van stof, niet onaardig. Respecteert mensen die snel to the point komen.",
+            pitch: 0.9, voiceHint: "male",
+            relevant: ["instagram", "dm", "online boeken", "boeken", "afspraak", "walk-in", "wachttijd", "wachten", "google", "reviews", "openingstijden", "no-show", "agenda", "prijzen", "fade"],
             objections: [
-                Objection(key: "who", lines: ["Who is this?", "Sorry, who's calling?", "Yeah, who is this?"]),
-                Objection(key: "busy", lines: ["I'm on a job right now, man. What do you need?", "I got about thirty seconds, what is it?", "I'm kinda in the middle of something here."]),
-                Objection(key: "noneed", lines: ["Honestly I'm booked out three weeks. I don't need more work.", "I get all my work from word of mouth. Never needed a website.", "People find me fine. I'm not hurting for jobs."]),
-                Objection(key: "haveone", lines: ["My nephew put something up on Google for me. That's good enough.", "I got the Google thing already, with the reviews and all."]),
-                Objection(key: "price", lines: ["What's something like that run? Because I'm not paying thousands for a website.", "Alright, how much?"]),
-                Objection(key: "email", lines: ["Look, just send me something and I'll take a look.", "Text me something, I'll look at it later."])
+                Objection(key: "who", lines: ["Met wie spreek ik?", "Sorry, wie is dit?", "Ja, wie belt er?"]),
+                Objection(key: "busy", lines: ["Ik sta te knippen, bro. Wat is er?", "Ik heb een klant in de stoel, maak het kort.", "Ik heb het echt druk nu."]),
+                Objection(key: "noneed", lines: ["Ik zit elke dag vol. Ik heb echt geen extra klanten nodig.", "Mensen lopen gewoon binnen, dat werkt prima.", "Alles gaat via Instagram, website heb ik niet nodig."]),
+                Objection(key: "haveone", lines: ["Ik heb Instagram, daar staat alles op.", "Mijn neefje heeft iets op Google gezet, dat is genoeg."]),
+                Objection(key: "price", lines: ["Wat kost zoiets dan? Want ik ga geen duizenden euro's betalen.", "Oké, hoeveel?"]),
+                Objection(key: "email", lines: ["Stuur maar een appje, dan kijk ik later.", "Stuur me maar een DM op Instagram."])
             ],
-            warmLines: ["Huh. Okay, I didn't think about that.", "Yeah, I do lose some of those after-hours calls, I'll give you that.", "Alright, that's actually fair.", "Okay. Keep going."],
-            agreeLine: "Alright, call me Thursday around four, I'm usually back at the shop by then. Ten minutes, that's it."
+            warmLines: ["Hm. Daar heb je wel een punt.", "Ja, die DM's beantwoorden kost me wel elke avond een uur, dat klopt.", "Oké, dat is eerlijk.", "Oké. Ga door."],
+            agreeLine: "Oké, kom donderdag om half vijf even langs, dan is het rustig. Tien minuten, niet langer."
         ),
         Persona(
-            id: "linda", name: "Linda Park", business: "Park Family Dental", initials: "LP",
-            color: Color(red: 0.12, green: 0.62, blue: 0.42),
-            greeting: "Park Family Dental, this is Linda, how can I help you?",
-            bio: "Office manager and gatekeeper for Dr. Park. Polite and practiced at brushing off vendors. Their website was built in 2014 and isn't mobile friendly, but they have a guy. Warms up if the caller notices something specific about patients booking online.",
-            pitch: 1.1, voiceHint: "female",
-            relevant: ["book", "booking", "online", "new patient", "mobile", "phone", "schedule", "insurance", "forms", "reviews", "google", "front desk"],
-            objections: [
-                Objection(key: "who", lines: ["And what company are you with?", "May I ask what this is regarding?"]),
-                Objection(key: "gatekeeper", lines: ["The doctor handles anything like that, and he's with patients all day.", "I'm not really the one who decides on that."]),
-                Objection(key: "haveone", lines: ["We already have a website, and we have someone who takes care of it.", "We're pretty happy with what we have, honestly."]),
-                Objection(key: "email", lines: ["Why don't you just send an email to the front desk and I'll pass it along.", "If you send me some information I can show it to him."]),
-                Objection(key: "busy", lines: ["I have patients checking in, so I can't really talk long.", "I've got the phones going, what is it you need?"])
-            ],
-            warmLines: ["Mm, we do get a lot of calls just asking for our hours, actually.", "That's true, people do complain about the forms.", "Okay, that's a fair point.", "I mean, I've said the same thing to him."],
-            agreeLine: "Okay. He has a gap Wednesday at twelve-thirty. I can put you down for fifteen minutes, but bring examples."
-        ),
-        Persona(
-            id: "tony", name: "Tony Russo", business: "Russo's Pizzeria", initials: "TR",
-            color: Color(red: 0.91, green: 0.26, blue: 0.17),
-            greeting: "Russo's, pickup or delivery?",
-            bio: "Owner of a family pizza shop. Thinks it's a customer at first. Uses Facebook and DoorDash and hates the DoorDash fees. Price-sensitive and impatient during the rush, but friendly.",
-            pitch: 0.95, voiceHint: "male",
-            relevant: ["doordash", "fees", "commission", "online order", "ordering", "menu", "facebook", "google", "catering", "delivery", "pickup", "phone orders"],
-            objections: [
-                Objection(key: "who", lines: ["Oh, you're not ordering? What is this?", "Wait, what's this about?"]),
-                Objection(key: "busy", lines: ["Hold on. Marco, the oven! Sorry, it's the rush, what do you want?", "I got a line out the door, make it quick."]),
-                Objection(key: "haveone", lines: ["We got Facebook and we're on DoorDash. People find us.", "My niece does the Facebook page, it's fine."]),
-                Objection(key: "price", lines: ["How much is this gonna cost me?", "Some guy told me he'd do it for three hundred bucks. You cheaper than that?"]),
-                Objection(key: "email", lines: ["Leave your number, I'll call you after the rush.", "Just send me something on Facebook."])
-            ],
-            warmLines: ["DoorDash takes thirty percent, you know that? Thirty!", "Okay, if people could order direct, yeah, that'd help.", "Huh. Alright, I'm listening.", "That's not a bad idea."],
-            agreeLine: "Alright, come by Monday afternoon, we're slow then. Bring the stuff and I'll give you a slice."
-        ),
-        Persona(
-            id: "dana", name: "Dana Whitfield", business: "Whitfield Landscaping", initials: "DW",
-            color: Color(red: 0.54, green: 0.35, blue: 0.17),
-            greeting: "Whitfield Landscaping, Dana speaking.",
-            bio: "Co-owner. Got burned two years ago by an agency that took four thousand dollars and delivered a template site nobody visits. Skeptical, asks pointed questions, hates vague promises, respects honesty and specifics.",
-            pitch: 1.0, voiceHint: "female",
-            relevant: ["photos", "before and after", "portfolio", "quote", "estimate", "google", "reviews", "season", "spring", "commercial", "residential", "results"],
-            objections: [
-                Objection(key: "who", lines: ["Okay, and who are you with?", "What's this regarding?"]),
-                Objection(key: "burned", lines: ["We paid an agency four grand two years ago and got nothing. So, no.", "Every web person says the same thing. Last one burned us."]),
-                Objection(key: "proof", lines: ["What can you actually show me? Real results, not promises.", "Do you have examples of businesses like mine?"]),
-                Objection(key: "different", lines: ["So what makes you any different from them?", "Why would I trust you over the last guy?"]),
-                Objection(key: "price", lines: ["What's it cost, and what exactly do I get for that?", "Ballpark. I'm not doing this dance."])
-            ],
-            warmLines: ["Okay, that's more honest than the last guy.", "Before and after photos, yeah, people always ask us for those.", "Alright. That's a real answer.", "Fair enough."],
-            agreeLine: "Fine. Send me two sites you built and let's do a fifteen minute call Friday morning. If I like what I see, we'll talk."
-        ),
-        Persona(
-            id: "priya", name: "Priya Shah", business: "Bloom Boutique", initials: "PS",
+            id: "linh", name: "Linh Nguyen", business: "Nagelstudio Linh", initials: "LN",
             color: Color(red: 0.69, green: 0.22, blue: 0.61),
-            greeting: "Hi, Bloom Boutique!",
-            bio: "Owns a small clothing boutique. Friendly and chatty, which makes it easy for callers to ramble. Sells mostly through Instagram DMs. Noncommittal. The real test is getting a concrete next step instead of a vague maybe.",
-            pitch: 1.15, voiceHint: "female",
-            relevant: ["instagram", "dm", "online store", "shop", "shopify", "checkout", "inventory", "holiday", "new arrivals", "local", "shipping", "sell online"],
+            greeting: "Goedemiddag, Nagelstudio Linh!",
+            bio: "Eigenaar van een nagelstudio in Utrecht, werkt met twee medewerkers. Boekingen gaan via Treatwell en ze baalt van de commissie die ze per boeking betaalt. Heeft last van no-shows. Vriendelijk maar voorzichtig met geld. Is aan het werk en heeft weinig tijd tussen klanten.",
+            pitch: 1.12, voiceHint: "female",
+            relevant: ["treatwell", "salonized", "commissie", "kosten per boeking", "online boeken", "boeken", "no-show", "aanbetaling", "instagram", "foto", "portfolio", "gellak", "biab", "google", "reviews", "agenda"],
             objections: [
-                Objection(key: "who", lines: ["Oh, hi! Sorry, who is this?", "Oh! What's this about?"]),
-                Objection(key: "haveone", lines: ["Honestly Instagram works really well for us.", "Most of my customers just DM me, it's kind of our thing."]),
-                Objection(key: "maybe", lines: ["That sounds cool! Let me think about it.", "Maybe after the holidays? It's so crazy right now."]),
-                Objection(key: "price", lines: ["How much do those usually cost? I'm a small shop.", "I don't really have a budget for that right now."]),
-                Objection(key: "email", lines: ["Can you email me? I'll look when things calm down.", "Send me your Instagram and I'll check it out!"])
+                Objection(key: "who", lines: ["Oh, sorry, waar gaat het over?", "Van welk bedrijf bent u?"]),
+                Objection(key: "busy", lines: ["Ik ben met een klant bezig, kan het snel?", "Ik heb over twee minuten de volgende klant."]),
+                Objection(key: "haveone", lines: ["We zitten al op Treatwell, daar boeken mensen.", "Mijn Instagram werkt eigenlijk heel goed."]),
+                Objection(key: "price", lines: ["Wat kost dat? Ik ben maar een kleine zaak.", "Ik heb daar eigenlijk geen budget voor nu."]),
+                Objection(key: "maybe", lines: ["Klinkt leuk, ik ga erover nadenken.", "Misschien na de feestdagen? Het is nu zo druk."]),
+                Objection(key: "email", lines: ["Kunt u me een mailtje sturen?", "Stuur maar wat informatie, dan kijk ik ernaar."])
             ],
-            warmLines: ["Oh, I do spend hours answering DMs, that's true.", "Ha, okay, you're right about that.", "Hm, I hadn't thought about selling when the shop's closed.", "Okay, tell me more."],
-            agreeLine: "Okay, okay. Let's do Tuesday at ten before I open. You can show me what it would look like."
+            warmLines: ["Ja, die Treatwell-commissie, dat tikt echt aan.", "Die no-shows zijn echt vervelend, dat klopt.", "Hm, daar had ik nog niet aan gedacht.", "Oké, vertel."],
+            agreeLine: "Oké. Dinsdagochtend om tien uur, voordat ik open ga. Dan kunt u me laten zien hoe het eruit zou zien."
+        ),
+        Persona(
+            id: "henk", name: "Henk de Vries", business: "Fietsenmaker De Vries", initials: "HV",
+            color: Color(red: 0.12, green: 0.62, blue: 0.42),
+            greeting: "De Vries tweewielers, met Henk.",
+            bio: "Fietsenmaker van 58 in Zwolle, zaak van zijn vader overgenomen. Ouderwets, praat rustig maar is nuchter en wantrouwig tegenover verkopers. Klanten komen al dertig jaar via mond-tot-mond. Heeft een oude website uit 2012 die niet werkt op de telefoon. Verkoopt steeds meer e-bikes en krijgt veel telefoontjes met vragen over openingstijden en reparaties.",
+            pitch: 0.82, voiceHint: "male",
+            relevant: ["google", "reparatie", "onderhoud", "e-bike", "afspraak", "openingstijden", "telefoon", "bellen", "reviews", "occasions", "voorraad", "webshop", "lease", "werkplaats", "mobiel"],
+            objections: [
+                Objection(key: "who", lines: ["Met wie spreek ik?", "En u bent?"]),
+                Objection(key: "noneed", lines: ["Ik zit hier al dertig jaar, de mensen weten me wel te vinden.", "Mond-tot-mond, meer heb ik nooit nodig gehad."]),
+                Objection(key: "haveone", lines: ["We hebben al een website hoor.", "Mijn zoon heeft ooit een website gemaakt, die doet het prima."]),
+                Objection(key: "price", lines: ["Wat gaat me dat kosten?", "Daar hangt vast een flink prijskaartje aan."]),
+                Objection(key: "busy", lines: ["Ik sta in de werkplaats, ik heb niet veel tijd.", "Ik heb een klant aan de balie staan."]),
+                Objection(key: "email", lines: ["Stuur maar een brief of een mailtje.", "Laat maar een folder achter, dan kijk ik er eens naar."])
+            ],
+            warmLines: ["Ja, die telefoon gaat de hele dag over openingstijden, dat klopt.", "Hm. Dat is wel waar.", "Nou, dat is een eerlijk antwoord.", "Ga verder."],
+            agreeLine: "Nou goed. Kom maandagmiddag maar even langs, dan ben ik dicht. Een kwartiertje."
+        ),
+        Persona(
+            id: "mark", name: "Mark Jansen", business: "Gentlemen's Cut", initials: "MJ",
+            color: Color(red: 0.54, green: 0.35, blue: 0.17),
+            greeting: "Gentlemen's Cut, Mark.",
+            bio: "Eigenaar van twee barbershops in Rotterdam. Is twee jaar geleden genaaid door een marketingbureau dat 3.500 euro rekende voor een template-site waar niemand op kwam. Sceptisch, stelt scherpe vragen: wat maakt jou anders, heb je voorbeelden, wat levert het op. Heeft een hekel aan vage beloftes en respecteert eerlijkheid.",
+            pitch: 0.95, voiceHint: "male",
+            relevant: ["voorbeelden", "portfolio", "resultaten", "online boeken", "google", "reviews", "twee vestigingen", "vestiging", "instagram", "no-show", "aanbetaling", "vindbaar", "boekingen"],
+            objections: [
+                Objection(key: "who", lines: ["Oké, en van welk bedrijf ben je?", "Waar gaat dit over?"]),
+                Objection(key: "burned", lines: ["Ik heb twee jaar geleden 3.500 euro aan een bureau betaald en er kwam niks van. Dus nee.", "Iedereen die belt zegt hetzelfde. De vorige heeft me ook genaaid."]),
+                Objection(key: "proof", lines: ["Wat kun je me echt laten zien? Resultaten, geen praatjes.", "Heb je voorbeelden van zaken zoals de mijne?"]),
+                Objection(key: "different", lines: ["En wat maakt jou anders dan die vorige?", "Waarom zou ik jou wel vertrouwen?"]),
+                Objection(key: "price", lines: ["Wat kost het, en wat krijg ik daar precies voor?", "Noem gewoon een bedrag. Ik heb geen zin in dat gedraai."])
+            ],
+            warmLines: ["Oké, dat is eerlijker dan de vorige.", "Ja, online boeken met aanbetaling, daar zou ik wel wat aan hebben.", "Oké. Dat is een echt antwoord.", "Fair enough."],
+            agreeLine: "Prima. Stuur me twee sites die je hebt gemaakt, en dan bellen we vrijdagochtend een kwartier. Als het me bevalt, praten we verder."
+        ),
+        Persona(
+            id: "sanne", name: "Sanne Bakker", business: "Nails by Sanne", initials: "SB",
+            color: Color(red: 0.91, green: 0.26, blue: 0.17),
+            greeting: "Hoi, met Sanne!",
+            bio: "Heeft een nagelsalon aan huis in Haarlem. Heel vriendelijk en kletserig, waardoor je makkelijk gaat doorpraten. Alle afspraken gaan via WhatsApp en Instagram. Houdt de boot af met 'leuk, ik denk erover na'. De echte test is een concrete vervolgafspraak krijgen in plaats van een vaag misschien.",
+            pitch: 1.18, voiceHint: "female",
+            relevant: ["whatsapp", "instagram", "dm", "online boeken", "boeken", "agenda", "no-show", "aanbetaling", "prijslijst", "foto", "portfolio", "google", "reviews", "aan huis"],
+            objections: [
+                Objection(key: "who", lines: ["Oh hoi! Sorry, met wie spreek ik?", "Oh! Waar gaat het over?"]),
+                Objection(key: "haveone", lines: ["Eerlijk gezegd werkt Instagram echt goed voor mij.", "Mijn klanten appen me gewoon, dat is juist zo persoonlijk."]),
+                Objection(key: "maybe", lines: ["Klinkt leuk! Ik ga erover nadenken.", "Misschien na de feestdagen? Het is nu zo gek druk."]),
+                Objection(key: "price", lines: ["Wat kost zoiets ongeveer? Ik werk vanuit huis hoor.", "Ik heb daar nu eigenlijk geen geld voor."]),
+                Objection(key: "email", lines: ["Kun je me een mailtje sturen? Dan kijk ik als het rustiger is.", "Stuur je Instagram maar, dan check ik het!"])
+            ],
+            warmLines: ["Haha, ik zit inderdaad elke avond appjes te beantwoorden.", "Oké, daar heb je wel gelijk in.", "Hm, daar had ik nog niet zo over nagedacht.", "Oké, vertel eens meer."],
+            agreeLine: "Oké, oké. Dinsdag om tien uur, dan heb ik nog geen klant. Dan laat je me zien hoe het eruit zou zien."
         )
     ]
 }

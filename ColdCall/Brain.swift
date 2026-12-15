@@ -19,15 +19,15 @@ struct Signals {
     var goodbye = false
     var gavePrice = false
 
-    static let hypeWords = ["game changer", "game-changer", "revolutionary", "skyrocket", "guarantee", "guaranteed", "next level", "limited time", "amazing opportunity", "best in the business", "best in the industry", "100%", "hundred percent", "cutting edge", "cutting-edge", "world class", "world-class", "exclusive offer", "act now", "no brainer", "no-brainer", "explode", "10x", "dominate", "crush your competition", "special deal", "today only", "once in a lifetime"]
-    static let hedgeWords = ["i think", "i guess", "maybe", "just wanted", "sorry to bother", "sorry for bothering", "if that's okay", "if that's ok", "i was wondering", "hopefully", "probably", "does that make sense", "kind of", "sort of", "i'm not sure", "if you have time", "i don't know"]
-    static let fillerWords = ["um", "umm", "uh", "uhh", "erm", "you know", "i mean", "basically", "literally", "like like", "so yeah", "anyways"]
-    static let ackWords = ["makes sense", "totally", "fair", "i understand", "i hear you", "that's fair", "good point", "i get that", "i get it", "of course", "no worries", "absolutely understand", "you're right", "that's smart", "respect that"]
-    static let stepWords = ["meeting", "minutes", "monday", "tuesday", "wednesday", "thursday", "friday", "tomorrow", "next week", "call you back", "swing by", "stop by", "come by", "show you", "send you a", "quick call", "set up a", "calendar", "time this week", "available", "free on", "15 minute", "fifteen minute", "10 minute", "ten minute", "mock up", "mockup", "examples"]
-    static let byeWords = ["bye", "have a good", "have a great", "take care", "thanks for your time", "thank you for your time", "talk soon"]
+    static let hypeWords = ["gamechanger", "game changer", "revolutionair", "garantie", "gegarandeerd", "garanderen", "hoger niveau", "next level", "beperkte tijd", "unieke kans", "geweldige kans", "de beste van", "100%", "honderd procent", "cutting edge", "state of the art", "wereldklasse", "exclusief aanbod", "speciale aanbieding", "alleen vandaag", "nu of nooit", "no-brainer", "no brainer", "explosief", "omzet verdubbelen", "verdubbelen", "concurrentie verpletteren", "top notch", "fantastische deal", "skyrocket"]
+    static let hedgeWords = ["ik denk", "misschien", "sorry dat ik stoor", "sorry voor het storen", "sorry dat ik bel", "ik wilde even", "ik wilde alleen", "ik vroeg me af", "als het uitkomt", "als dat oké is", "als dat goed is", "hopelijk", "waarschijnlijk", "een beetje", "ik weet niet", "ik weet het niet", "als je tijd hebt", "als u tijd heeft", "snapt u", "snap je wat ik bedoel", "of zo"]
+    static let fillerWords = ["eh", "ehm", "uh", "uhm", "euh", "zeg maar", "weet je", "nou ja", "dus ja", "gewoon", "eigenlijk", "eigenlijk eigenlijk", "dinges", "enzo"]
+    static let ackWords = ["snap ik", "begrijp ik", "dat begrijp ik", "terecht", "klopt", "helemaal goed", "logisch", "goed punt", "dat snap ik", "natuurlijk", "precies", "geen probleem", "dat is eerlijk", "fair", "heel begrijpelijk", "dat hoor ik vaker", "je hebt gelijk", "u heeft gelijk", "snap ik helemaal"]
+    static let stepWords = ["afspraak", "minuten", "minuutjes", "kwartier", "kwartiertje", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "morgen", "volgende week", "deze week", "terugbellen", "terug bellen", "langskomen", "langs komen", "even langs", "laten zien", "even bellen", "agenda", "schikt het", "uitkomt", "voorbeelden", "voorbeeld", "ontwerp", "mockup", "opzetje", "gratis ontwerp", "koffie"]
+    static let byeWords = [" doei", " dag ", " daag", "fijne dag", "fijne middag", "fijne avond", "prettige dag", "bedankt voor uw tijd", "bedankt voor je tijd", "tot ziens", "tot later", "doeg"]
 
     static func analyze(_ raw: String, relevantWords: [String]) -> Signals {
-        let cleaned = String(raw.lowercased().map { ($0.isLetter || $0.isNumber || "'%-$ ".contains($0)) ? $0 : " " })
+        let cleaned = String(raw.lowercased().map { ($0.isLetter || $0.isNumber || "'%-€$ ".contains($0)) ? $0 : " " })
         let t = " " + cleaned + " "
         var s = Signals()
         s.words = raw.split(whereSeparator: { $0 == " " || $0 == "\n" }).count
@@ -46,15 +46,15 @@ struct Signals {
         s.hype = hits(hypeWords)
         s.hedges = hits(hedgeWords)
         s.fillers = hits(fillerWords)
-        let qStarts = ["how ", "what ", "when ", "who ", "do you", "does ", "are you", "is it", "would you", "could you", "have you", "can i ask", "where "]
+        let qStarts = ["hoe ", "wat ", "wanneer ", "wie ", "waar ", "waarom ", "welke ", "heb je", "heeft u", "hebt u", "ben je", "bent u", "is het", "zou je", "zou u", "kan ik vragen", "mag ik vragen", "doe je", "doet u", "krijg je", "krijgt u", "werk je", "werkt u", "gebruik je", "gebruikt u"]
         s.question = raw.contains("?") || qStarts.contains { t.contains(" " + $0) }
-        s.introduced = t.contains(" my name") || t.contains(" this is ") || t.contains(" i'm ") || t.contains(" i am ")
-        s.reason = t.contains("website") || t.contains("web site") || t.contains("calling because") || t.contains("reason i") || t.contains("reaching out") || t.contains("web design")
+        s.introduced = t.contains(" mijn naam") || t.contains(" met ") || t.contains(" ik ben ") || t.contains(" spreekt met")
+        s.reason = t.contains("website") || t.contains("webdesign") || t.contains("site") || t.contains("ik bel ") || t.contains("reden") || t.contains("waarom ik bel")
         s.relevant = relevantWords.contains { t.contains($0) }
         s.acknowledged = ackWords.contains { t.contains($0) }
         s.nextStep = stepWords.contains { t.contains($0) }
         s.goodbye = byeWords.contains { t.contains($0) }
-        s.gavePrice = raw.contains("$") || t.range(of: #"\d{3,}"#, options: .regularExpression) != nil || t.contains("hundred") || t.contains("thousand") || t.contains("starts at") || t.contains("depends on")
+        s.gavePrice = raw.contains("€") || t.contains("euro") || t.range(of: #"\d{3,}"#, options: .regularExpression) != nil || t.contains("honderd") || t.contains("duizend") || t.contains("vanaf") || t.contains("hangt af") || t.contains("tussen de")
         return s
     }
 }
@@ -110,11 +110,11 @@ final class ProspectBrain {
     func nudge() -> Beat {
         nudges += 1
         if nudges >= 3 {
-            return Beat(line: "Okay, I'm gonna go. Bye.", intent: "Hang up because the caller went silent.", interest: interest, endCall: true, outcome: .hungUp)
+            return Beat(line: "Oké, ik hang op. Doei.", intent: "Hang op omdat de beller stil viel.", interest: interest, endCall: true, outcome: .hungUp)
         }
         interest -= 6
-        let l = nudges == 1 ? pick(["Hello?", "You still there?", "Hello? Can you hear me?"]) : pick(["Hello? I've got stuff to do here.", "…Hello?"])
-        return Beat(line: l, intent: "The caller went quiet. Check if they are still there, a bit impatient.", interest: interest, endCall: false, outcome: nil)
+        let l = nudges == 1 ? pick(["Hallo?", "Ben je er nog?", "Hallo? Hoor je me?"]) : pick(["Hallo? Ik heb wel wat anders te doen.", "…Hallo?"])
+        return Beat(line: l, intent: "De beller is stil. Vraag of ze er nog zijn, een beetje ongeduldig.", interest: interest, endCall: false, outcome: nil)
     }
 
     func respond(to text: String, cutOff: Bool) -> Beat {
@@ -138,21 +138,21 @@ final class ProspectBrain {
 
         // They're wrapping up.
         if s.goodbye && !s.nextStep {
-            return Beat(line: pick(["Alright. Bye.", "Okay, take care.", "Yep. Bye now."]), intent: "Say a short goodbye.", interest: interest, endCall: true, outcome: nil)
+            return Beat(line: pick(["Oké. Doei.", "Oké, fijne dag.", "Ja. Dag."]), intent: "Neem kort afscheid.", interest: interest, endCall: true, outcome: nil)
         }
 
         // Hang up.
         let limit = difficulty == .tough ? 2 : (difficulty == .realistic ? 3 : 5)
         if interest <= 5 || weakStreak >= limit {
-            let l = s.hype.isEmpty ? pick(["Yeah, I'm not interested. Take care.", "Look, I gotta go. Not for me.", "I'm gonna pass. Bye."]) :
-                pick(["Sounds like a sales pitch. Not interested, bye.", "Yeah, I get these calls every day. No thanks."])
-            return Beat(line: l, intent: "Politely but firmly end the call and hang up. Not interested.", interest: interest, endCall: true, outcome: .hungUp)
+            let l = s.hype.isEmpty ? pick(["Nee, ik heb geen interesse. Fijne dag.", "Kijk, ik moet gaan. Niks voor mij.", "Ik pas. Doei."]) :
+                pick(["Dit klinkt als een verkooppraatje. Geen interesse, doei.", "Ja, ik krijg elke dag van dit soort telefoontjes. Nee, dank je."])
+            return Beat(line: l, intent: "Beëindig het gesprek beleefd maar duidelijk en hang op. Geen interesse.", interest: interest, endCall: true, outcome: .hungUp)
         }
 
         // Cut in on a long answer.
         if cutOff {
-            let l = pick(["Hold on, hold on. What exactly are you selling?", "Sorry, I'm gonna stop you. What's the point here?", "Okay, slow down. What do you actually want from me?"])
-            return Beat(line: l, intent: "Interrupt: the caller is rambling. Ask them to get to the point.", interest: interest, endCall: false, outcome: nil)
+            let l = pick(["Wacht even, wacht even. Wat verkoop je nou precies?", "Sorry, ik ga je even onderbreken. Waar wil je naartoe?", "Oké, rustig aan. Wat wil je nou eigenlijk van me?"])
+            return Beat(line: l, intent: "Onderbreek: de beller ratelt door. Vraag ze om to the point te komen.", interest: interest, endCall: false, outcome: nil)
         }
 
         // Did they handle the objection on the table?
@@ -165,17 +165,17 @@ final class ProspectBrain {
         if s.nextStep {
             proposedStep = true
             if interest >= neededInterest && handled >= neededHandled {
-                return Beat(line: persona.agreeLine, intent: "Agree to the next step they proposed, with a specific day and time, and a small condition.", interest: max(interest, 75), endCall: true, outcome: .meeting)
+                return Beat(line: persona.agreeLine, intent: "Ga akkoord met de voorgestelde vervolgstap, met een concrete dag en tijd en een kleine voorwaarde.", interest: max(interest, 75), endCall: true, outcome: .meeting)
             }
             if interest >= neededInterest - 15 {
-                let l = pick(["I don't know. Just send me something first.", "Let me think about it. Send me an email.", "Maybe. Call me back next week, I'm busy."])
-                return Beat(line: l, intent: "Stall instead of agreeing. Not convinced yet, push them to just send info.", interest: interest, endCall: false, outcome: .sendInfo)
+                let l = pick(["Weet ik niet. Stuur eerst maar wat op.", "Ik ga erover nadenken. Stuur maar een mailtje.", "Misschien. Bel volgende week maar terug, ik heb het druk."])
+                return Beat(line: l, intent: "Hou het af in plaats van akkoord te gaan. Nog niet overtuigd, laat ze liever info sturen.", interest: interest, endCall: false, outcome: .sendInfo)
             }
         }
 
         // Keep the pending objection alive if they dodged it.
         if let p = pending, weak {
-            return Beat(line: pick(p.lines), intent: "Repeat your concern, a bit more annoyed, because they didn't address it.", interest: interest, endCall: false, outcome: nil)
+            return Beat(line: pick(p.lines), intent: "Herhaal je bezwaar, iets geïrriteerder, omdat ze er niet op ingingen.", interest: interest, endCall: false, outcome: nil)
         }
 
         var prefix = ""
@@ -185,16 +185,16 @@ final class ProspectBrain {
             let o = queue.removeFirst()
             pending = o
             raised += 1
-            return Beat(line: prefix + pick(o.lines), intent: (prefix.isEmpty ? "" : "Warm up slightly, then ") + "raise this objection in your own words: \(o.key).", interest: interest, endCall: false, outcome: nil)
+            return Beat(line: prefix + pick(o.lines), intent: (prefix.isEmpty ? "" : "Wordt iets positiever, en ") + "breng dit bezwaar in je eigen woorden: \(o.key).", interest: interest, endCall: false, outcome: nil)
         }
 
         // Objections done: let them lead to a close.
         if interest >= neededInterest {
-            let l = pick(["Okay. So what are you proposing?", "Alright, so what's the next step here?", "So what would that look like for me?"])
-            return Beat(line: prefix + l, intent: "You're interested now. Ask what the next step would be.", interest: interest, endCall: false, outcome: nil)
+            let l = pick(["Oké. Wat stel je dan voor?", "Goed, wat is dan de volgende stap?", "En hoe zou dat er voor mij uitzien?"])
+            return Beat(line: prefix + l, intent: "Je bent nu geïnteresseerd. Vraag wat de volgende stap is.", interest: interest, endCall: false, outcome: nil)
         }
-        let l = pick(["How long does something like that take?", "And what would I actually get?", "Okay, and why should I care?", "Mm-hm. And?", "So what's different about you?"])
-        return Beat(line: prefix + l, intent: "Still lukewarm. Ask a skeptical follow-up question.", interest: interest, endCall: false, outcome: nil)
+        let l = pick(["Hoe lang duurt zoiets?", "En wat krijg ik dan precies?", "Oké, en waarom zou mij dat iets kunnen schelen?", "Hm-hm. En?", "En wat is er anders aan jou?"])
+        return Beat(line: prefix + l, intent: "Nog lauw. Stel een sceptische vervolgvraag.", interest: interest, endCall: false, outcome: nil)
     }
 }
 
@@ -214,19 +214,19 @@ enum AppleAI {
         #if canImport(FoundationModels)
         if #available(iOS 26.0, *) {
             switch SystemLanguageModel.default.availability {
-            case .available: return "On. The prospect uses Apple's on-device AI."
+            case .available: return "Aan. De klant praat met Apple Intelligence op je iPhone."
             case .unavailable(let r):
                 switch r {
-                case .deviceNotEligible: return "This iPhone doesn't support Apple Intelligence, so the prospect uses scripted replies."
-                case .appleIntelligenceNotEnabled: return "Turn on Apple Intelligence in Settings for more natural replies."
-                case .modelNotReady: return "Apple Intelligence is still downloading. Using scripted replies for now."
-                @unknown default: return "Using scripted replies."
+                case .deviceNotEligible: return "Deze iPhone ondersteunt geen Apple Intelligence, dus de klant gebruikt vaste antwoorden."
+                case .appleIntelligenceNotEnabled: return "Zet Apple Intelligence aan in Instellingen voor natuurlijkere antwoorden."
+                case .modelNotReady: return "Apple Intelligence wordt nog gedownload. Voorlopig vaste antwoorden."
+                @unknown default: return "Vaste antwoorden."
                 }
-            @unknown default: return "Using scripted replies."
+            @unknown default: return "Vaste antwoorden."
             }
         }
         #endif
-        return "Needs iOS 26 on an iPhone 15 Pro or newer. Using scripted replies."
+        return "Vereist iOS 26 op een iPhone 15 Pro of nieuwer. Vaste antwoorden."
     }
 
     static func generate(instructions: String, prompt: String) async -> String? {
@@ -247,22 +247,22 @@ enum AppleAI {
 
     /// Rewrites the scripted beat so it answers what the caller actually said.
     static func naturalLine(persona: Persona, difficulty: Difficulty, transcript: [Turn], beat: Beat) async -> String? {
-        let recent = transcript.suffix(8).map { ($0.speaker == .prospect ? "YOU" : "CALLER") + ": " + $0.text }.joined(separator: "\n")
+        let recent = transcript.suffix(8).map { ($0.speaker == .prospect ? "JIJ" : "BELLER") + ": " + $0.text }.joined(separator: "\n")
         let instr = """
-        You are \(persona.name) at \(persona.business), answering a phone call from a stranger. \(persona.bio)
-        Talk like a real person on the phone: 1 or 2 short sentences, contractions, plain words. Never mention AI, never narrate, no quotes, no stage directions, no name labels.
+        Je bent \(persona.name) van \(persona.business) en je neemt de telefoon op. Een onbekende belt je. \(persona.bio)
+        Praat in het Nederlands zoals een echt persoon aan de telefoon: 1 of 2 korte zinnen, spreektaal, gewone woorden. Noem nooit AI, beschrijf nooit wat je doet, geen aanhalingstekens, geen regieaanwijzingen, geen naam ervoor.
         """
         let prompt = """
-        Call so far:
+        Gesprek tot nu toe:
         \(recent)
 
-        Your next line must do this: \(beat.intent)
-        Example of the idea: \(beat.line)
-        Reply to what the CALLER just said, in your own words. Output only the words you say out loud.
+        Je volgende zin moet dit doen: \(beat.intent)
+        Voorbeeld van het idee: \(beat.line)
+        Reageer op wat de BELLER net zei, in je eigen woorden, in het Nederlands. Geef alleen de woorden die je hardop zegt.
         """
         guard var out = await generate(instructions: instr, prompt: prompt) else { return nil }
         out = out.trimmingCharacters(in: .whitespacesAndNewlines)
-        for p in ["YOU:", "You:", persona.name + ":", persona.name.split(separator: " ").first.map { String($0) + ":" } ?? ""] where !p.isEmpty && out.hasPrefix(p) {
+        for p in ["JIJ:", "Jij:", persona.name + ":", persona.name.split(separator: " ").first.map { String($0) + ":" } ?? ""] where !p.isEmpty && out.hasPrefix(p) {
             out = String(out.dropFirst(p.count)).trimmingCharacters(in: .whitespaces)
         }
         out = out.trimmingCharacters(in: CharacterSet(charactersIn: "\"“”"))

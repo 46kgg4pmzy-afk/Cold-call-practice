@@ -7,13 +7,14 @@ struct ColdCallApp: App {
         WindowGroup {
             TabView {
                 PracticeView()
-                    .tabItem { Label("Practice", systemImage: "phone.fill") }
+                    .tabItem { Label("Oefenen", systemImage: "phone.fill") }
                 LearnView()
-                    .tabItem { Label("Learn", systemImage: "book.fill") }
+                    .tabItem { Label("Leren", systemImage: "book.fill") }
                 HistoryView()
-                    .tabItem { Label("History", systemImage: "chart.bar.fill") }
+                    .tabItem { Label("Geschiedenis", systemImage: "chart.bar.fill") }
             }
             .tint(Theme.accent)
+            .environment(\.locale, Locale(identifier: "nl_NL"))
             .environmentObject(history)
         }
     }
@@ -43,10 +44,11 @@ struct Avatar: View {
 
 struct PracticeView: View {
     @EnvironmentObject var history: HistoryStore
-    @AppStorage("pick") private var pick = "mike"
+    @AppStorage("pickNL") private var pick = "youssef"
     @AppStorage("difficulty") private var diffRaw = Difficulty.realistic.rawValue
     @AppStorage("myName") private var myName = ""
     @AppStorage("offer") private var offer = Prefs.defaultOffer
+    @AppStorage("price") private var price = ""
     @AppStorage("useAppleAI") private var useAppleAI = true
     @AppStorage("speechRate") private var speechRate = 0.5
     @State private var call: CallModel?
@@ -57,10 +59,10 @@ struct PracticeView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    Text("Call a business owner who doesn't know you, pitch your web design, and get through the objections without sounding nervous or salesy.")
+                    Text("Bel een ondernemer die je niet kent, pitch je webdesign en kom langs de bezwaren zonder nerveus of verkoperig te klinken.")
                         .foregroundStyle(.secondary)
 
-                    section("Who are you calling?") {
+                    section("Wie bel je?") {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 10)], spacing: 10) {
                             ForEach(Personas.all) { p in
                                 Button { pick = p.id } label: {
@@ -82,7 +84,7 @@ struct PracticeView: View {
                             Button { pick = "random" } label: {
                                 HStack(spacing: 10) {
                                     Image(systemName: "shuffle").font(.headline).frame(width: 40, height: 40).background(.gray.opacity(0.3), in: Circle())
-                                    Text("Surprise me").font(.subheadline.weight(.semibold))
+                                    Text("Verras me").font(.subheadline.weight(.semibold))
                                     Spacer(minLength: 0)
                                 }
                                 .padding(12)
@@ -94,32 +96,35 @@ struct PracticeView: View {
                         }
                     }
 
-                    section("How hard?") {
-                        Picker("Difficulty", selection: $diffRaw) {
+                    section("Hoe moeilijk?") {
+                        Picker("Moeilijkheid", selection: $diffRaw) {
                             ForEach(Difficulty.allCases) { Text($0.label).tag($0.rawValue) }
                         }
                         .pickerStyle(.segmented)
                         Text(difficulty.note).font(.footnote).foregroundStyle(.secondary)
                     }
 
-                    section("Your pitch") {
-                        TextField("Your first name", text: $myName)
+                    section("Jouw pitch") {
+                        TextField("Je voornaam", text: $myName)
                             .textFieldStyle(.roundedBorder)
-                        Text("What you're offering (only used for coaching)").font(.footnote).foregroundStyle(.secondary)
+                        Text("Je prijs, zoals je hem aan de telefoon noemt").font(.footnote).foregroundStyle(.secondary)
+                        TextField(Prefs.defaultPrice, text: $price)
+                            .textFieldStyle(.roundedBorder)
+                        Text("Wat je aanbiedt (alleen voor de coaching)").font(.footnote).foregroundStyle(.secondary)
                         TextEditor(text: $offer)
                             .frame(minHeight: 80)
                             .padding(6)
                             .background(.background.secondary, in: RoundedRectangle(cornerRadius: 10))
                     }
 
-                    section("Prospect voice") {
-                        Toggle("Natural replies with Apple Intelligence", isOn: $useAppleAI)
+                    section("Stem van de klant") {
+                        Toggle("Natuurlijke antwoorden met Apple Intelligence", isOn: $useAppleAI)
                         Text(AppleAI.statusText).font(.footnote).foregroundStyle(.secondary)
                         HStack {
-                            Text("Talking speed")
+                            Text("Spreeksnelheid")
                             Slider(value: $speechRate, in: 0.35...0.65)
                         }
-                        Text("Tip: download a better voice in Settings > Accessibility > Spoken Content > Voices > English. The app picks the best one you have.")
+                        Text("Tip: download een betere Nederlandse stem via Instellingen > Toegankelijkheid > Gesproken materiaal > Stemmen > Nederlands (bijvoorbeeld Xander of Claire, versie Verbeterd). De app kiest de beste die je hebt.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
 
@@ -131,7 +136,7 @@ struct PracticeView: View {
                         }
                         call = m
                     } label: {
-                        Label("Call", systemImage: "phone.fill")
+                        Label("Bellen", systemImage: "phone.fill")
                             .font(.title3.weight(.bold))
                             .frame(maxWidth: .infinity, minHeight: 56)
                     }
@@ -141,7 +146,7 @@ struct PracticeView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Cold call practice")
+            .navigationTitle("Koud bellen oefenen")
             .fullScreenCover(item: Binding(get: { call.map(IdentifiedCall.init) }, set: { call = $0?.model })) { c in
                 CallScreen(model: c.model) { call = nil }
             }
@@ -169,7 +174,7 @@ struct HistoryView: View {
         NavigationStack {
             List {
                 if history.records.isEmpty {
-                    Text("Your calls will show up here with a score, so you can see yourself improve.")
+                    Text("Je gesprekken verschijnen hier met een score, zodat je ziet hoe je vooruitgaat.")
                         .foregroundStyle(.secondary)
                 }
                 ForEach(history.records) { r in
@@ -182,12 +187,12 @@ struct HistoryView: View {
                             Text(r.who).font(.subheadline.weight(.semibold))
                             Text("\(r.difficulty.label) · \(r.outcome.rawValue) · \(r.seconds / 60):\(String(format: "%02d", r.seconds % 60))")
                                 .font(.caption).foregroundStyle(.secondary)
-                            Text(r.date, style: .date).font(.caption2).foregroundStyle(.secondary)
+                            Text(r.date.formatted(.dateTime.day().month(.wide).year().locale(Locale(identifier: "nl_NL")))).font(.caption2).foregroundStyle(.secondary)
                         }
                     }
                 }
             }
-            .navigationTitle("History")
+            .navigationTitle("Geschiedenis")
         }
     }
 }

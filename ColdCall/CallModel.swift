@@ -41,7 +41,7 @@ final class CallModel: ObservableObject {
         loop = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
         }
-        turns.append(Turn(speaker: .system, text: "Ringing…"))
+        turns.append(Turn(speaker: .system, text: "Gaat over…"))
         try? await Task.sleep(nanoseconds: UInt64.random(in: 1_200_000_000...2_400_000_000))
         guard state != .ended else { return }
         await prospect(say: persona.greeting, end: false)
@@ -53,7 +53,7 @@ final class CallModel: ObservableObject {
         await voice.speak(line, as: persona)
         guard state != .ended else { return }
         if end {
-            turns.append(Turn(speaker: .system, text: outcome == .meeting ? "Meeting booked. They hung up." : "They hung up."))
+            turns.append(Turn(speaker: .system, text: outcome == .meeting ? "Afspraak gemaakt. Ze hebben opgehangen." : "Ze hebben opgehangen."))
             try? await Task.sleep(nanoseconds: 900_000_000)
             finish()
             return

@@ -4,13 +4,13 @@ enum Difficulty: String, CaseIterable, Codable, Identifiable {
     case warm, realistic, tough
     var id: String { rawValue }
     var label: String {
-        switch self { case .warm: "Warm"; case .realistic: "Realistic"; case .tough: "Tough" }
+        switch self { case .warm: "Warm"; case .realistic: "Realistisch"; case .tough: "Pittig" }
     }
     var note: String {
         switch self {
-        case .warm: "Open to talking. A couple of gentle objections. Good for smoothing out your opener."
-        case .realistic: "Busy and guarded. Several objections, cuts you off if you ramble. Like most real calls."
-        case .tough: "Interrupts, tests you, and hangs up if you sound scripted or pushy."
+        case .warm: "Staat open voor een gesprek. Een paar milde bezwaren. Goed om je opening soepel te krijgen."
+        case .realistic: "Druk en op hun hoede. Meerdere bezwaren, onderbreekt je als je doorratelt. Zoals de meeste echte gesprekken."
+        case .tough: "Onderbreekt je, test je, en hangt op als je klinkt als een script of te opdringerig bent."
         }
     }
     /// Seconds of silence after the prospect speaks before they say "Hello?"
@@ -62,12 +62,12 @@ struct Turn: Identifiable, Codable {
 }
 
 enum Outcome: String, Codable {
-    case meeting = "Booked a meeting"
-    case callback = "Got a call back"
-    case sendInfo = "Asked for info"
-    case rejected = "Rejected"
-    case hungUp = "They hung up"
-    case none = "No next step"
+    case meeting = "Afspraak gemaakt"
+    case callback = "Mag terugbellen"
+    case sendInfo = "Wil info ontvangen"
+    case rejected = "Afgewezen"
+    case hungUp = "Opgehangen"
+    case none = "Geen vervolgstap"
 }
 
 struct CallRecord: Identifiable, Codable {
@@ -82,7 +82,7 @@ struct CallRecord: Identifiable, Codable {
 
 final class HistoryStore: ObservableObject {
     @Published var records: [CallRecord] = []
-    private let key = "coldcall.history.v1"
+    private let key = "coldcall.history.nl.v1"
     init() {
         if let d = UserDefaults.standard.data(forKey: key),
            let r = try? JSONDecoder().decode([CallRecord].self, from: d) { records = r }
@@ -95,7 +95,9 @@ final class HistoryStore: ObservableObject {
 }
 
 enum Prefs {
-    static let defaultOffer = "I design fast, modern websites for local businesses so customers can find them on Google and call or book from their phone."
+    static let defaultOffer = "Ik maak snelle, moderne websites voor lokale ondernemers, zodat klanten je vinden op Google en direct vanaf hun telefoon kunnen bellen of boeken."
+    static let defaultPrice = "tussen de 750 en 1.500 euro"
+    static var price: String { let p = UserDefaults.standard.string(forKey: "price") ?? ""; return p.isEmpty ? defaultPrice : p }
     static var myName: String { UserDefaults.standard.string(forKey: "myName") ?? "" }
     static var offer: String { UserDefaults.standard.string(forKey: "offer") ?? defaultOffer }
     static var useAppleAI: Bool { UserDefaults.standard.object(forKey: "useAppleAI") as? Bool ?? true }

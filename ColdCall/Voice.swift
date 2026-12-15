@@ -12,7 +12,7 @@ final class VoiceIO: NSObject, ObservableObject {
     private let engine = AVAudioEngine()
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
-    private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+    private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "nl-NL"))
     private var speakDone: CheckedContinuation<Void, Never>?
 
     private(set) var listenStart = Date()
@@ -51,13 +51,14 @@ final class VoiceIO: NSObject, ObservableObject {
 
     private func voice(for p: Persona) -> AVSpeechSynthesisVoice? {
         if let v = voiceCache[p.id] { return v }
-        let all = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix("en-US") || $0.language.hasPrefix("en-GB") || $0.language.hasPrefix("en-AU") }
+        var all = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix("nl") }
+        if all.isEmpty, let v = AVSpeechSynthesisVoice(language: "nl-NL") { all = [v] }
         let want: AVSpeechSynthesisVoiceGender = p.voiceHint == "male" ? .male : .female
         let ranked = all.sorted { a, b in
             func score(_ v: AVSpeechSynthesisVoice) -> Int {
                 var s = 0
                 if v.gender == want { s += 100 }
-                if v.language == "en-US" { s += 10 }
+                if v.language == "nl-NL" { s += 10 }
                 switch v.quality { case .premium: s += 30; case .enhanced: s += 20; default: break }
                 if v.voiceTraits.contains(.isNoveltyVoice) { s -= 200 }
                 return s

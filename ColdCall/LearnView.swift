@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct Lesson: Identifiable {
-    let id = UUID()
+    var id: String { title }
     let title: String
     let body: String
     var say: [String] = []
@@ -9,7 +9,7 @@ struct Lesson: Identifiable {
 }
 
 struct LessonGroup: Identifiable {
-    let id = UUID()
+    var id: String { title }
     let title: String
     let icon: String
     let summary: String
@@ -17,113 +17,115 @@ struct LessonGroup: Identifiable {
 }
 
 enum Playbook {
-    static let groups: [LessonGroup] = [
-        LessonGroup(title: "The shape of a good call", icon: "map.fill", summary: "Six steps, about two minutes. Your only goal is a next step, not a sale.", lessons: [
-            Lesson(title: "Your goal is a meeting, not a sale",
-                   body: "Nobody buys a website on a cold call. You're trying to earn 10 to 15 minutes later, when they're not busy. Knowing that takes the pressure off you, and they can hear it."),
-            Lesson(title: "1. Opener (5 seconds)",
-                   body: "Your name, what you do, and a reason you called them. Then stop and let them talk.",
-                   say: ["Hey Mike, it's Sky. I'll be quick. I build websites for plumbers. Are you the one who handles that side of things?"],
-                   avoid: ["Hi, how are you today?", "Sorry to bother you…", "Do you have a few minutes to talk about your online presence?"]),
-            Lesson(title: "2. The reason (10 seconds)",
-                   body: "One specific thing you noticed about their business. Specific beats impressive.",
-                   say: ["I was looking for a plumber near me last night and your Google listing came up, but there's no site to book from.", "Your reviews are great, but your website doesn't load properly on a phone."]),
-            Lesson(title: "3. Ask, then listen",
-                   body: "Ask one question about how things work for them now. Whoever asks the questions controls the call, and you learn what to say next.",
-                   say: ["How do most new customers find you right now?", "What happens when someone calls after hours?", "Is the website something you think about, or not really?"]),
-            Lesson(title: "4. One line of value",
-                   body: "Connect what they just told you to one result. Use their words, not yours.",
-                   say: ["So that's exactly what I fix. People find you on Google, see your reviews, and book from their phone without calling."]),
-            Lesson(title: "5. Handle the pushback",
-                   body: "Agree first, then ask a question. Never argue. See the Objections section for exact lines."),
-            Lesson(title: "6. Ask for a specific next step",
-                   body: "A day, a time, and how long. Make it small and easy to say yes to.",
-                   say: ["Could I show you a quick mockup Thursday at four? Ten minutes.", "What's better for you, Tuesday morning or Wednesday afternoon?"],
-                   avoid: ["Let me know if you're interested!", "I'll just send you some info."])
+    static var groups: [LessonGroup] { [
+        LessonGroup(title: "De opbouw van een goed gesprek", icon: "map.fill", summary: "Zes stappen, ongeveer twee minuten. Je doel is een vervolgafspraak, geen verkoop.", lessons: [
+            Lesson(title: "Je doel is een afspraak, geen verkoop",
+                   body: "Niemand koopt een website tijdens een koud telefoontje. Je wilt 10 tot 15 minuten op een later moment, als ze niet druk zijn. Als je dat weet, valt de druk weg, en dat horen ze."),
+            Lesson(title: "1. Opening (5 seconden)",
+                   body: "Je naam, wat je doet en waarom je hén belt. Stop dan en laat ze praten.",
+                   say: ["Hoi Youssef, met \(Coach.me). Ik hou het kort. Ik maak websites voor barbershops. Ben jij degene die daarover gaat?"],
+                   avoid: ["Goedemiddag, hoe gaat het met u vandaag?", "Sorry dat ik stoor…", "Heeft u even een paar minuutjes om te praten over uw online aanwezigheid?"]),
+            Lesson(title: "2. De reden (10 seconden)",
+                   body: "Eén concreet ding dat je opviel aan hun zaak. Concreet werkt beter dan indrukwekkend.",
+                   say: ["Ik zocht gisteravond een barbier in de buurt en jullie kwamen bovenaan op Google, maar ik kon nergens online boeken.", "Jullie reviews zijn top, maar de website werkt niet goed op een telefoon."]),
+            Lesson(title: "3. Vraag, en luister",
+                   body: "Stel één vraag over hoe het nu bij ze gaat. Wie de vragen stelt, leidt het gesprek, en je hoort meteen wat je daarna moet zeggen.",
+                   say: ["Hoe vinden nieuwe klanten jullie nu meestal?", "Hoe gaat het als iemand na sluitingstijd een afspraak wil maken?", "Is de website iets waar je mee bezig bent, of niet echt?"]),
+            Lesson(title: "4. Eén zin waarde",
+                   body: "Koppel wat ze net zeiden aan één resultaat. Gebruik hún woorden, niet de jouwe.",
+                   say: ["Precies dat los ik op. Mensen vinden je op Google, zien je reviews en boeken direct vanaf hun telefoon, zonder te bellen of te appen."]),
+            Lesson(title: "5. Ga om met bezwaren",
+                   body: "Eerst gelijk geven, dan een vraag stellen. Nooit in discussie. Zie het onderdeel Bezwaren voor letterlijke zinnen."),
+            Lesson(title: "6. Vraag om een concrete vervolgstap",
+                   body: "Een dag, een tijd en hoe lang. Maak het klein en makkelijk om ja op te zeggen.",
+                   say: ["Zal ik donderdag om vier uur even langskomen met een voorbeeld? Tien minuten.", "Wat komt je beter uit, dinsdagochtend of woensdagmiddag?"],
+                   avoid: ["Laat maar weten als je interesse hebt!", "Ik stuur je wel even wat informatie."])
         ]),
-        LessonGroup(title: "Objections and what to say", icon: "shield.lefthalf.filled", summary: "Agree, then ask. The objection is usually just a reflex, not a real no.", lessons: [
-            Lesson(title: "The formula",
-                   body: "1. Acknowledge: \"That makes sense.\" 2. Ask a question or share one fact. 3. Go back to a small next step. Keep it under 25 words.",
-                   say: ["Totally fair. Can I ask…?"]),
-            Lesson(title: "\"I'm busy\"",
-                   body: "Respect it and give them a choice. Often they'll give you 30 seconds right then.",
-                   say: ["Totally get it. Is there a better time today, or should I take thirty seconds now?"]),
-            Lesson(title: "\"We don't need a website\" / \"Word of mouth is enough\"",
-                   body: "Don't argue. Agree it's working, then ask about the gap.",
-                   say: ["That's great, word of mouth is the best kind. When someone hears about you and Googles you, what do they find?"]),
-            Lesson(title: "\"We already have one\" / \"We have a guy\"",
-                   body: "Don't trash their current site or their guy. Ask a question that makes them look at it.",
-                   say: ["Nice. How's it working for you? Do people book or call from it on their phones?", "Good, then you know the value. Is there anything you wish it did that it doesn't?"]),
-            Lesson(title: "\"How much does it cost?\"",
-                   body: "Give an honest range. Dodging the price sounds shady. Then ask what they'd need.",
-                   say: ["Most of my sites are between fifteen hundred and three thousand, depending on what you need. What would you want it to do for you?"]),
-            Lesson(title: "\"Just send me an email\"",
-                   body: "Agree, but make the email worth something by asking one question first. Then book a time to follow up.",
-                   say: ["Happy to. So it's actually useful, what's the one thing you'd want a website to do for you?", "Will do. Can I give you a quick call Friday to see if it made sense?"]),
-            Lesson(title: "\"We got burned before\"",
-                   body: "Take it seriously and offer proof instead of promises.",
-                   say: ["Sorry to hear that, that's way too common. I'd rather show you than tell you. Can I send you two sites I built and you can call those owners?"]),
-            Lesson(title: "\"Let me think about it\"",
-                   body: "Usually means \"I'm not sure yet.\" Make the next step smaller and specific.",
-                   say: ["Of course. What part are you unsure about?", "Totally. Could we pencil in ten minutes next week? You can cancel if it's not a fit."]),
-            Lesson(title: "\"Who is this?\" / \"How did you get my number?\"",
-                   body: "Be honest and quick. Honesty disarms people.",
-                   say: ["It's Sky, I build websites for local businesses. Honestly, this is a cold call. Can I have thirty seconds to tell you why I called you?"])
+        LessonGroup(title: "Bezwaren en wat je zegt", icon: "shield.lefthalf.filled", summary: "Gelijk geven, dan vragen. Een bezwaar is meestal een reflex, geen echt nee.", lessons: [
+            Lesson(title: "De formule",
+                   body: "1. Erken het: \"Snap ik.\" 2. Stel een vraag of noem één feit. 3. Terug naar een kleine vervolgstap. Hou het onder de 25 woorden.",
+                   say: ["Terecht. Mag ik vragen…?"]),
+            Lesson(title: "\"Ik heb het druk\"",
+                   body: "Respecteer het en geef ze de keuze. Vaak krijg je dan alsnog 30 seconden.",
+                   say: ["Snap ik helemaal. Kan ik je later vandaag beter bellen, of zal ik het nu in dertig seconden doen?"]),
+            Lesson(title: "\"Ik zit al vol\" / \"Mond-tot-mond is genoeg\"",
+                   body: "Ga niet in discussie. Geef ze gelijk, en vraag naar het gat.",
+                   say: ["Mooi, mond-tot-mond is de beste reclame. Als iemand over je hoort en je opzoekt op Google, wat vinden ze dan?", "Lekker. Zou je liever meer van een bepaald soort klant hebben, of andere tijden vullen?"]),
+            Lesson(title: "\"Ik heb Instagram\" / \"We zitten op Treatwell\"",
+                   body: "Kraak hun huidige oplossing niet af. Stel een vraag waardoor ze er zelf naar kijken.",
+                   say: ["Top, je werk ziet er goed uit daar. Hoeveel tijd ben je per avond kwijt aan DM's beantwoorden?", "Hoeveel betaal je Treatwell ongeveer per maand aan commissie?"]),
+            Lesson(title: "\"Wat kost dat?\"",
+                   body: "Noem eerlijk een bedrag. Ontwijken klinkt schimmig. Vraag daarna wat ze nodig hebben. Pas je prijs aan op het tabblad Oefenen.",
+                   say: ["De meeste sites die ik maak liggen \(Prefs.price), afhankelijk van wat je nodig hebt. Wat zou de site voor jou moeten doen?"]),
+            Lesson(title: "\"Stuur maar een mailtje\"",
+                   body: "Ga akkoord, maar maak de mail waardevol door eerst één vraag te stellen. Plan dan een moment om na te bellen.",
+                   say: ["Doe ik. Zodat het ook nuttig is: wat is het belangrijkste dat een site voor jou zou moeten doen?", "Doe ik. Mag ik vrijdag even bellen of het iets voor je is?"]),
+            Lesson(title: "\"We zijn al eens genaaid\"",
+                   body: "Neem het serieus en bied bewijs in plaats van beloftes.",
+                   say: ["Vervelend, en dat hoor ik helaas vaker. Ik laat het je liever zien dan dat ik het vertel. Mag ik twee sites sturen die ik gemaakt heb? Je mag die eigenaren gewoon bellen."]),
+            Lesson(title: "\"Ik denk erover na\"",
+                   body: "Betekent meestal: ik weet het nog niet zeker. Maak de vervolgstap kleiner en concreter.",
+                   say: ["Natuurlijk. Over welk deel twijfel je nog?", "Prima. Zullen we volgende week alvast een kwartiertje inplannen? Je kunt het altijd afzeggen."]),
+            Lesson(title: "\"Met wie spreek ik?\" / \"Hoe kom je aan mijn nummer?\"",
+                   body: "Wees eerlijk en kort. Eerlijkheid ontwapent.",
+                   say: ["Met \(Coach.me), ik maak websites voor lokale ondernemers. Eerlijk gezegd is dit een koud telefoontje. Mag ik in dertig seconden vertellen waarom ik jou bel?", "Jullie nummer staat op Google, daar vond ik jullie."])
         ]),
-        LessonGroup(title: "Sounding confident", icon: "waveform", summary: "Confidence is mostly pace, tone and short sentences.", lessons: [
-            Lesson(title: "Slow down",
-                   body: "Nervous people talk fast. Say your opener at about 80% of your normal speed. It sounds calm and in control."),
-            Lesson(title: "End sentences going down",
-                   body: "When your voice goes up at the end, statements sound like questions and you sound unsure. Say \"I build websites for plumbers.\" with a full stop, not \"I build websites for plumbers?\""),
-            Lesson(title: "Silence is fine",
-                   body: "After you ask a question, stop. Count to three in your head. The pause feels long to you but normal to them."),
-            Lesson(title: "Stand up and smile",
-                   body: "It sounds silly, but standing up gives your voice more energy and smiling changes your tone. People hear it."),
-            Lesson(title: "Drop the apologies",
-                   body: "\"Sorry to bother you\" tells them you think you're a bother. \"I'll be quick\" respects their time without shrinking.",
-                   avoid: ["Sorry to bother you", "I just wanted to", "I was wondering if maybe", "If that's okay"]),
-            Lesson(title: "Talk like a person, not an ad",
-                   body: "Say it the way you'd explain it to a friend. Plain words, short sentences.",
-                   say: ["I build websites that make it easy for people to book you from their phone."],
-                   avoid: ["game-changer", "take your business to the next level", "skyrocket your sales", "cutting-edge", "guaranteed results", "amazing opportunity"])
+        LessonGroup(title: "Zelfverzekerd klinken", icon: "waveform", summary: "Zelfvertrouwen zit vooral in tempo, toon en korte zinnen.", lessons: [
+            Lesson(title: "Rustig aan",
+                   body: "Zenuwen maken je snel. Zeg je opening op zo'n 80% van je normale tempo. Dan klink je rustig en zeker."),
+            Lesson(title: "Laat je stem zakken aan het eind",
+                   body: "Als je stem aan het eind omhoog gaat, klinkt elke zin als een vraag en klink je onzeker. Zeg \"Ik maak websites voor barbershops.\" met een punt, niet met een vraagteken."),
+            Lesson(title: "Stilte is prima",
+                   body: "Na een vraag: stoppen. Tel in je hoofd tot drie. Voor jou voelt de stilte lang, voor hen is het normaal."),
+            Lesson(title: "Sta op en glimlach",
+                   body: "Klinkt gek, maar staand heb je meer energie in je stem, en een glimlach hoor je echt."),
+            Lesson(title: "Laat het sorry weg",
+                   body: "\"Sorry dat ik stoor\" vertelt ze dat jij vindt dat je stoort. \"Ik hou het kort\" respecteert hun tijd zonder dat je jezelf klein maakt.",
+                   avoid: ["Sorry dat ik stoor", "Ik wilde even…", "Ik vroeg me af of misschien", "Als dat oké is"]),
+            Lesson(title: "Je of u?",
+                   body: "Bij barbershops, nagelstudio's en jonge ondernemers is je meestal prima. Bij oudere ondernemers, zoals een fietsenmaker van zestig, begin je met u. Zeggen ze je, dan mag jij dat ook."),
+            Lesson(title: "Praat als een mens, niet als een reclame",
+                   body: "Zeg het zoals je het aan een vriend zou uitleggen. Gewone woorden, korte zinnen.",
+                   say: ["Ik maak websites waar klanten direct vanaf hun telefoon een afspraak bij je boeken."],
+                   avoid: ["gamechanger", "naar een hoger niveau tillen", "je omzet verdubbelen", "gegarandeerd resultaat", "unieke kans", "state of the art"])
         ]),
-        LessonGroup(title: "When you get stuck", icon: "lifepreserver.fill", summary: "Freezing mid-sentence happens to everyone. Have a way back in ready.", lessons: [
-            Lesson(title: "Stop and ask a question",
-                   body: "When you lose your train of thought, don't push through. Stop the sentence and ask something. It hands them the mic while you reset.",
-                   say: ["Actually, let me ask you this: how do most of your customers find you?", "Sorry, let me back up. Can I ask you a quick question?"]),
-            Lesson(title: "Say what you just heard",
-                   body: "Repeating their point back buys you time and makes them feel heard.",
-                   say: ["So you're mostly getting work from word of mouth right now?", "Got it, so the front desk handles all the booking by phone."]),
-            Lesson(title: "Use a short reset line",
-                   body: "It's fine to admit it. It sounds human, not weak.",
-                   say: ["Let me say that better.", "The short version is…", "Okay, simpler: I help businesses like yours get more calls from their website."]),
-            Lesson(title: "Keep a cheat sheet",
-                   body: "Write your opener, three questions, and your next-step ask on one card. Look at it when you freeze. Pros do this too.")
+        LessonGroup(title: "Als je vastloopt", icon: "lifepreserver.fill", summary: "Vastlopen midden in een zin overkomt iedereen. Zorg dat je een weg terug klaar hebt.", lessons: [
+            Lesson(title: "Stop en stel een vraag",
+                   body: "Ben je de draad kwijt? Ga niet doorduwen. Stop de zin en stel een vraag. Zij praten, jij herpakt jezelf.",
+                   say: ["Mag ik je eigenlijk eerst iets vragen: hoe vinden klanten je nu meestal?", "Sorry, ik begin even opnieuw. Mag ik een korte vraag stellen?"]),
+            Lesson(title: "Herhaal wat je hoorde",
+                   body: "Hun punt terugzeggen geeft je tijd en ze voelen zich gehoord.",
+                   say: ["Dus het meeste komt nu via mond-tot-mond?", "Oké, dus alle afspraken lopen nu via WhatsApp."]),
+            Lesson(title: "Gebruik een korte herstart-zin",
+                   body: "Het mag gewoon. Het klinkt menselijk, niet zwak.",
+                   say: ["Ik zeg het even beter.", "Kort gezegd…", "Oké, simpeler: ik help zaken zoals die van jou aan meer klanten via hun website."]),
+            Lesson(title: "Hou een spiekbriefje bij de hand",
+                   body: "Schrijf je opening, drie vragen en je vervolgstap op één kaartje. Kijk erop als je vastloopt. Professionals doen dat ook.")
         ]),
-        LessonGroup(title: "Good questions to ask", icon: "questionmark.bubble.fill", summary: "Questions keep it a conversation and show you what to say next.", lessons: [
-            Lesson(title: "Discovery questions",
-                   body: "Pick one or two. Don't interrogate.",
-                   say: ["How do most new customers find you right now?",
-                         "What happens when someone tries to book after hours?",
-                         "If your website brought in more of one kind of job, what would you want it to be?",
-                         "Do people ever mention your website, good or bad?",
-                         "Who handles that stuff for you now?",
-                         "What would have to be true for it to be worth looking at?"]),
-            Lesson(title: "Closing questions",
-                   body: "Ask for something small, specific and easy.",
-                   say: ["Would it be crazy to grab ten minutes Thursday so I can show you a mockup?", "Is mornings or afternoons better for you?", "If I put together a free homepage mockup, would you look at it?"])
+        LessonGroup(title: "Goede vragen om te stellen", icon: "questionmark.bubble.fill", summary: "Vragen houden het een gesprek en vertellen je wat je moet zeggen.", lessons: [
+            Lesson(title: "Vragen om te ontdekken",
+                   body: "Kies er een of twee. Geen kruisverhoor.",
+                   say: ["Hoe vinden nieuwe klanten je nu meestal?",
+                         "Hoe gaat het als iemand 's avonds een afspraak wil maken?",
+                         "Hoeveel no-shows heb je ongeveer per week?",
+                         "Wat betaal je nu aan Treatwell of een ander boekingsplatform?",
+                         "Wie regelt dat soort dingen nu voor je?",
+                         "Wat zou er moeten gebeuren om het de moeite waard te maken?"]),
+            Lesson(title: "Vragen om af te sluiten",
+                   body: "Vraag om iets kleins, concreets en makkelijks.",
+                   say: ["Zou het gek zijn als ik donderdag tien minuten langskom met een voorbeeld?", "Komt ochtend of middag je beter uit?", "Als ik gratis een opzetje maak voor je homepage, kijk je er dan naar?"])
         ]),
-        LessonGroup(title: "Before you dial", icon: "checklist", summary: "Two minutes of prep makes the call twice as easy.", lessons: [
-            Lesson(title: "Look them up for 60 seconds",
-                   body: "Google the business. Check: does the site load on a phone, can you book online, are the hours and photos up to date, what do reviews say? Pick one thing to mention."),
-            Lesson(title: "Know your one next step",
-                   body: "Decide before the call what you'll ask for: a 10 minute call, a mockup, a visit. Ask for exactly that."),
-            Lesson(title: "Best times to call",
-                   body: "Avoid opening hours, lunch and dinner rushes for restaurants, and Monday mornings. Mid-morning and mid-afternoon usually work best. Tradespeople often pick up early or after 4."),
-            Lesson(title: "Warm up",
-                   body: "Do one practice call in this app on Warm before your real calls. Say your opener out loud a few times.")
+        LessonGroup(title: "Voordat je belt", icon: "checklist", summary: "Twee minuten voorbereiding maakt het gesprek twee keer zo makkelijk.", lessons: [
+            Lesson(title: "Zoek ze 60 seconden op",
+                   body: "Google de zaak. Werkt de site op een telefoon, kun je online boeken, kloppen openingstijden en foto's, wat zeggen de reviews? Kies één ding om te noemen."),
+            Lesson(title: "Weet je ene vervolgstap",
+                   body: "Bepaal vóór het gesprek waar je om vraagt: tien minuten bellen, een voorbeeld, langskomen. Vraag precies daarom."),
+            Lesson(title: "Wanneer bellen",
+                   body: "Barbershops en nagelstudio's: bel vlak na openingstijd of in een rustig gat midden op de dag, niet op zaterdag. Fietsenmakers: vroeg in de ochtend of na vieren, en niet op maandagochtend. Veel kappers en barbiers zijn op maandag dicht."),
+            Lesson(title: "Opwarmen",
+                   body: "Doe één oefengesprek op Warm in deze app voor je echte telefoontjes. Zeg je opening een paar keer hardop.")
         ])
-    ]
+    ] }
 }
 
 struct LearnView: View {
@@ -131,7 +133,7 @@ struct LearnView: View {
         NavigationStack {
             List {
                 Section {
-                    Text("How to cold call without sounding nervous or salesy. Read a section, then practice it on a call.")
+                    Text("Hoe je koud belt zonder nerveus of verkoperig te klinken. Lees een onderdeel en oefen het daarna in een gesprek.")
                         .foregroundStyle(.secondary)
                 }
                 ForEach(Playbook.groups) { g in
@@ -153,7 +155,7 @@ struct LearnView: View {
                     }
                 }
             }
-            .navigationTitle("Learn")
+            .navigationTitle("Leren")
         }
     }
 }
@@ -169,7 +171,7 @@ struct LessonList: View {
                         Text(l.title).font(.headline)
                         Text(l.body)
                         if !l.say.isEmpty {
-                            Text("Say").font(.caption.weight(.bold)).foregroundStyle(Theme.green).padding(.top, 4)
+                            Text("Zeg").font(.caption.weight(.bold)).foregroundStyle(Theme.green).padding(.top, 4)
                             ForEach(l.say, id: \.self) { s in
                                 Text("\u{201C}\(s)\u{201D}")
                                     .font(.body.weight(.medium))
@@ -179,7 +181,7 @@ struct LessonList: View {
                             }
                         }
                         if !l.avoid.isEmpty {
-                            Text("Avoid").font(.caption.weight(.bold)).foregroundStyle(Theme.accent).padding(.top, 4)
+                            Text("Vermijd").font(.caption.weight(.bold)).foregroundStyle(Theme.accent).padding(.top, 4)
                             Text(l.avoid.map { "\u{201C}\($0)\u{201D}" }.joined(separator: "  ·  "))
                                 .foregroundStyle(.secondary)
                                 .strikethrough(color: Theme.accent)

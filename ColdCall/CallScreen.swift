@@ -41,7 +41,7 @@ struct CallScreen: View {
                 }
                 .frame(width: 200, height: 6)
                 .animation(.easeInOut, value: model.interest)
-                .accessibilityLabel("Interest \(model.interest) percent")
+                .accessibilityLabel("Interesse \(model.interest) procent")
             }
             .padding(.top, 12).padding(.bottom, 14)
             .frame(maxWidth: .infinity)
@@ -68,7 +68,7 @@ struct CallScreen: View {
 
             if let h = model.hint {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Try saying").font(.caption.weight(.bold))
+                    Text("Probeer te zeggen").font(.caption.weight(.bold))
                     Text(h.line).font(.body.weight(.semibold))
                     Text(h.tip).font(.footnote).opacity(0.8)
                 }
@@ -112,11 +112,11 @@ struct CallScreen: View {
 
     private var status: String {
         switch model.state {
-        case .ringing: "Ringing…"
-        case .prospectTalking: "\(model.persona.name.split(separator: " ").first ?? "") is talking"
-        case .yourTurn: model.micAllowed ? (voice.partial.isEmpty ? "Your turn. Just talk." : "Listening… pause to finish") : "Type your answer"
+        case .ringing: "Gaat over…"
+        case .prospectTalking: "\(model.persona.name.split(separator: " ").first ?? "") praat"
+        case .yourTurn: model.micAllowed ? (voice.partial.isEmpty ? "Jouw beurt. Praat gewoon." : "Luistert… even stil om af te ronden") : "Typ je antwoord"
         case .thinking: "…"
-        case .ended: "Call ended"
+        case .ended: "Gesprek beëindigd"
         }
     }
 
@@ -125,27 +125,27 @@ struct CallScreen: View {
             Text(status).font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.7))
             if !model.micAllowed {
                 HStack {
-                    TextField("Say something…", text: $model.typing, axis: .vertical)
+                    TextField("Zeg iets…", text: $model.typing, axis: .vertical)
                         .textFieldStyle(.roundedBorder)
                         .foregroundStyle(.primary)
                         .onSubmit { model.submit() }
                     Button { model.submit() } label: { Image(systemName: "arrow.up.circle.fill").font(.largeTitle) }
                 }
-                Text("Allow the microphone and speech recognition in Settings to talk out loud.").font(.caption2).foregroundStyle(.white.opacity(0.5))
+                Text("Sta de microfoon en spraakherkenning toe in Instellingen om hardop te praten.").font(.caption2).foregroundStyle(.white.opacity(0.5))
             }
             HStack(spacing: 24) {
-                circleButton("lightbulb.fill", "I'm stuck", Color.white.opacity(0.15)) { model.imStuck() }
+                circleButton("lightbulb.fill", "Ik zit vast", Color.white.opacity(0.15)) { model.imStuck() }
                     .disabled(model.state != .yourTurn)
-                circleButton("phone.down.fill", "Hang up", Theme.accent, big: true) { model.hangUp() }
+                circleButton("phone.down.fill", "Ophangen", Theme.accent, big: true) { model.hangUp() }
                 if model.micAllowed {
-                    circleButton("checkmark", "Done", Color.white.opacity(0.15)) { model.submit() }
+                    circleButton("checkmark", "Klaar", Color.white.opacity(0.15)) { model.submit() }
                         .disabled(model.state != .yourTurn || voice.partial.isEmpty)
                 } else {
-                    circleButton(showWords ? "eye.slash.fill" : "eye.fill", showWords ? "Hide words" : "Show words", Color.white.opacity(0.15)) { showWords.toggle() }
+                    circleButton(showWords ? "eye.slash.fill" : "eye.fill", showWords ? "Verberg tekst" : "Toon tekst", Color.white.opacity(0.15)) { showWords.toggle() }
                 }
             }
             if model.micAllowed {
-                Button(showWords ? "Hide their words (listen only)" : "Show their words") { showWords.toggle() }
+                Button(showWords ? "Verberg hun tekst (alleen luisteren)" : "Toon hun tekst") { showWords.toggle() }
                     .font(.caption).foregroundStyle(.white.opacity(0.6))
             }
         }
@@ -197,7 +197,7 @@ struct ReviewView: View {
                     }
 
                     if !report.scores.isEmpty {
-                        block("Scorecard") {
+                        block("Score") {
                             ForEach(report.scores.indices, id: \.self) { i in
                                 let s = report.scores[i]
                                 HStack(spacing: 10) {
@@ -213,32 +213,32 @@ struct ReviewView: View {
                             }
                         }
 
-                        block("By the numbers") {
+                        block("In cijfers") {
                             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                                stat("\(report.avgWords)", "words per answer (aim under 40)")
-                                stat("\(report.questions)", "of your answers asked a question")
-                                stat(String(format: "%.1fs", report.avgStartDelay), "before you started talking")
-                                stat("\(report.midPauses)", "long pauses mid-sentence")
-                                stat("\(report.longest)", "words in your longest answer")
-                                stat("\(report.stuckOrQuiet)", "times stuck or silent")
+                                stat("\(report.avgWords)", "woorden per antwoord (streef naar onder de 40)")
+                                stat("\(report.questions)", "van je antwoorden bevatten een vraag")
+                                stat(String(format: "%.1fs", report.avgStartDelay), "voordat je begon te praten")
+                                stat("\(report.midPauses)", "lange stiltes midden in een zin")
+                                stat("\(report.longest)", "woorden in je langste antwoord")
+                                stat("\(report.stuckOrQuiet)", "keer vastgelopen of stil")
                             }
                         }
 
-                        block("Filler and hedging") {
-                            chips(report.fillers.merging(report.hedges) { $0 + $1 }, empty: "None caught. Nice.")
-                            Text("Speech recognition often drops \"um\" and \"uh\", so the mid-sentence pauses above are the better sign of getting stuck.")
+                        block("Stopwoorden en twijfel") {
+                            chips(report.fillers.merging(report.hedges) { $0 + $1 }, empty: "Niks gevonden. Netjes.")
+                            Text("Spraakherkenning laat \"eh\" en \"ehm\" vaak weg, dus de stiltes midden in een zin zeggen meer over vastlopen.")
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
-                        block("Salesy words") { chips(report.hype, empty: "None. You kept it real.") }
+                        block("Verkooptaal") { chips(report.hype, empty: "Geen. Je bleef echt.") }
                     }
 
                     if !report.fixes.isEmpty {
-                        block("Say it better") {
+                        block("Zeg het beter") {
                             ForEach(report.fixes) { f in
                                 VStack(alignment: .leading, spacing: 6) {
                                     Text("\u{201C}\(f.said)\u{201D}").strikethrough(color: Theme.accent).foregroundStyle(.secondary)
                                     Text(f.why).font(.footnote).foregroundStyle(.secondary)
-                                    Text("Try: \u{201C}\(f.tryInstead)\u{201D}").font(.body.weight(.semibold))
+                                    Text("Probeer: \u{201C}\(f.tryInstead)\u{201D}").font(.body.weight(.semibold))
                                 }
                                 .padding(14)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -248,17 +248,17 @@ struct ReviewView: View {
                     }
 
                     if !report.wins.isEmpty {
-                        block("What worked") {
+                        block("Wat goed ging") {
                             ForEach(report.wins, id: \.self) { w in Label(w, systemImage: "checkmark.circle.fill").foregroundStyle(.primary).tint(Theme.green) }
                         }
                     }
 
-                    block("A stronger opener for \(persona.name.split(separator: " ").first ?? "")") {
+                    block("Een sterkere opening voor \(persona.name.split(separator: " ").first ?? "")") {
                         Text("\u{201C}\(report.opener)\u{201D}").font(.body.weight(.semibold))
                     }
 
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Before your next call").font(.headline)
+                        Text("Voor je volgende gesprek").font(.headline)
                         Text(report.drill)
                     }
                     .padding(16)
@@ -266,10 +266,10 @@ struct ReviewView: View {
                     .background(Theme.accent, in: RoundedRectangle(cornerRadius: 16))
                     .foregroundStyle(.white)
 
-                    DisclosureGroup("Full transcript") {
+                    DisclosureGroup("Volledig gesprek") {
                         VStack(alignment: .leading, spacing: 6) {
                             ForEach(turns.filter { $0.speaker != .system }) { t in
-                                (Text(t.speaker == .me ? "You: " : "\(persona.name.split(separator: " ").first ?? ""): ").bold() + Text(t.text))
+                                (Text(t.speaker == .me ? "Jij: " : "\(persona.name.split(separator: " ").first ?? ""): ").bold() + Text(t.text))
                                     .frame(maxWidth: .infinity, alignment: .leading)
                             }
                         }
@@ -278,9 +278,9 @@ struct ReviewView: View {
                 }
                 .padding()
             }
-            .navigationTitle("How it went")
+            .navigationTitle("Hoe het ging")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done", action: close) } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Klaar", action: close) } }
         }
     }
 

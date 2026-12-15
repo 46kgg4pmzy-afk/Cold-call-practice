@@ -77,7 +77,7 @@ final class VoiceIO: NSObject, ObservableObject {
         let u = AVSpeechUtterance(string: text)
         u.voice = voice(for: p)
         u.pitchMultiplier = Float(p.pitch)
-        u.rate = Float(AVSpeechUtteranceMinimumSpeechRate + (AVSpeechUtteranceMaximumSpeechRate - AVSpeechUtteranceMinimumSpeechRate) * Prefs.speechRate)
+        u.rate = Float(AVSpeechUtteranceMinimumSpeechRate + (AVSpeechUtteranceMaximumSpeechRate - AVSpeechUtteranceMinimumSpeechRate) * Float(Prefs.speechRate))
         u.preUtteranceDelay = 0.15
         speaking = true
         await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in

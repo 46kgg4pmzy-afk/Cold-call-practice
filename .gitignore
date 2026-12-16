@@ -4,3 +4,10 @@ Payload/
 *.ipa
 .DS_Store
 Voices/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/libs/*.aar
+android/app/src/main/assets/Voices/
+android/local.properties
+*.jks

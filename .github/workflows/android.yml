@@ -1,0 +1,82 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Download speech engine (sherpa-onnx)
+        run: |
+          mkdir -p app/libs
+          curl -fsSL -o app/libs/sherpa-onnx.aar https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-1.13.8.aar
+
+      - name: Download Dutch neural voices
+        run: |
+          mkdir -p app/src/main/assets/Voices && cd app/src/main/assets/Voices
+          for m in vits-piper-nl_NL-miro-high vits-piper-nl_NL-dii-high vits-piper-nl_NL-alex-medium; do
+            curl -fsSL -o $m.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$m.tar.bz2 && tar xf $m.tar.bz2 && rm $m.tar.bz2 || echo "skip $m"
+          done
+          first=$(ls -d */espeak-ng-data | head -1)
+          mv "$first" ./espeak-ng-data
+          rm -rf */espeak-ng-data
+          du -sh *
+
+      - name: Restore signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.koudbellen-key
+          key: koudbellen-signing-key-v1
+
+      - name: Prepare signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD_SECRET: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          mkdir -p ~/.koudbellen-key
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > ~/.koudbellen-key/release.jks
+            echo "$KEYSTORE_PASSWORD_SECRET" > ~/.koudbellen-key/pw
+          elif [ ! -f ~/.koudbellen-key/release.jks ]; then
+            openssl rand -base64 18 > ~/.koudbellen-key/pw
+            keytool -genkeypair -keystore ~/.koudbellen-key/release.jks -alias koudbellen -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$(cat ~/.koudbellen-key/pw)" -keypass "$(cat ~/.koudbellen-key/pw)" -dname "CN=Koud Bellen"
+          fi
+          echo "KEYSTORE_FILE=$HOME/.koudbellen-key/release.jks" >> $GITHUB_ENV
+          echo "::add-mask::$(cat ~/.koudbellen-key/pw)"
+          echo "KEYSTORE_PASSWORD=$(cat ~/.koudbellen-key/pw)" >> $GITHUB_ENV
+          echo "KEY_ALIAS=koudbellen" >> $GITHUB_ENV
+
+      - name: Build
+        run: gradle --no-daemon assembleRelease
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk KoudBellen.apk
+          ls -lh KoudBellen.apk
+          TAG="android-${{ github.run_number }}"
+          gh release create "$TAG" KoudBellen.apk --title "Android build ${{ github.run_number }}" --notes "Installeer KoudBellen.apk op je Android-telefoon." --latest=false

@@ -51,6 +51,7 @@ struct PracticeView: View {
     @AppStorage("price") private var price = ""
     @AppStorage("useAppleAI") private var useAppleAI = true
     @AppStorage("speechRate") private var speechRate = 0.5
+    @AppStorage("neuralVoice") private var neuralVoice = true
     @State private var call: CallModel?
 
     private var difficulty: Difficulty { Difficulty(rawValue: diffRaw) ?? .realistic }
@@ -118,14 +119,17 @@ struct PracticeView: View {
                     }
 
                     section("Stem van de klant") {
+                        Toggle("Natuurlijke stem (neuraal, op je iPhone)", isOn: $neuralVoice)
+                        Text(NeuralVoices.shared.isBundled ? "Klinkt veel menselijker dan de standaard iPhone-stemmen. Werkt offline en is gratis." : "Neurale stemmen zitten niet in deze versie. De app gebruikt de iPhone-stemmen.")
+                            .font(.footnote).foregroundStyle(.secondary)
                         Toggle("Natuurlijke antwoorden met Apple Intelligence", isOn: $useAppleAI)
                         Text(AppleAI.statusText).font(.footnote).foregroundStyle(.secondary)
                         HStack {
                             Text("Spreeksnelheid")
                             Slider(value: $speechRate, in: 0.35...0.65)
                         }
-                        Text("Tip: download een betere Nederlandse stem via Instellingen > Toegankelijkheid > Gesproken materiaal > Stemmen > Nederlands (bijvoorbeeld Xander of Claire, versie Verbeterd). De app kiest de beste die je hebt.")
-                            .font(.footnote).foregroundStyle(.secondary)
+                        if !neuralVoice { Text("Tip: download een betere Nederlandse stem via Instellingen > Toegankelijkheid > Gesproken materiaal > Stemmen > Nederlands (bijvoorbeeld Xander of Claire, versie Verbeterd). De app kiest de beste die je hebt.")
+                            .font(.footnote).foregroundStyle(.secondary) }
                     }
 
                     Button {

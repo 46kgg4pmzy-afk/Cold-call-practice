@@ -9,6 +9,7 @@ final class VoiceIO: NSObject, ObservableObject {
     @Published var speaking = false
 
     private let synth = AVSpeechSynthesizer()
+    private let neural = NeuralPlayer()
     private let engine = AVAudioEngine()
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
@@ -42,6 +43,7 @@ final class VoiceIO: NSObject, ObservableObject {
     func deactivate() {
         stopListening()
         synth.stopSpeaking(at: .immediate)
+        neural.shutdown()
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
@@ -75,6 +77,22 @@ final class VoiceIO: NSObject, ObservableObject {
 
     func speak(_ text: String, as p: Persona) async {
         stopListening()
+        if Prefs.neuralVoice {
+            let style = NeuralVoices.style(for: p)
+            if let model = NeuralVoices.shared.resolvedModel(style) {
+                speaking = true
+                let line = NeuralVoices.spoken(text)
+                let speed = style.speed * Float(1 + (Prefs.speechRate - 0.5) * 2)
+                let out = await Task.detached(priority: .userInitiated) {
+                    NeuralVoices.shared.synthesize(line, model: model, speed: speed)
+                }.value
+                if let out {
+                    await neural.play(samples: out.samples, rate: out.rate, pitchCents: style.pitchCents)
+                    speaking = false
+                    return
+                }
+            }
+        }
         let u = AVSpeechUtterance(string: text)
         u.voice = voice(for: p)
         u.pitchMultiplier = Float(p.pitch)
@@ -90,6 +108,7 @@ final class VoiceIO: NSObject, ObservableObject {
     }
 
     func stopSpeaking() {
+        neural.stop()
         synth.stopSpeaking(at: .immediate)
     }
 

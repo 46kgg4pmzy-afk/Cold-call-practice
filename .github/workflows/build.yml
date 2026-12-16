@@ -3,6 +3,7 @@ name: Build IPA
 on:
   push:
     branches: [main]
+    paths-ignore: ['android/**', '.github/workflows/android.yml']
   workflow_dispatch:
 
 permissions:
@@ -22,6 +23,22 @@ jobs:
           sudo xcode-select -s "$XC"
           xcodebuild -version
 
+      - name: Download Dutch neural voices
+        run: |
+          mkdir -p Voices && cd Voices
+          for m in vits-piper-nl_NL-miro-high vits-piper-nl_NL-dii-high vits-piper-nl_NL-alex-medium; do
+            curl -fsSL -o $m.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$m.tar.bz2 && tar xf $m.tar.bz2 && rm $m.tar.bz2 || echo "skip $m"
+          done
+          first=$(ls -d */espeak-ng-data 2>/dev/null | head -1)
+          if [ -n "$first" ]; then
+            mv "$first" ./espeak-ng-data
+            rm -rf */espeak-ng-data
+          else
+            curl -fsSL -O https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2
+            tar xf espeak-ng-data.tar.bz2 && rm espeak-ng-data.tar.bz2
+          fi
+          ls -la; du -sh *
+
       - name: Generate Xcode project
         run: |
           brew install xcodegen
@@ -34,6 +51,7 @@ jobs:
             -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
+            -skipPackagePluginValidation -skipMacroValidation \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build 2>&1 | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build.log

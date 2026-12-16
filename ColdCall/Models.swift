@@ -101,5 +101,6 @@ enum Prefs {
     static var myName: String { UserDefaults.standard.string(forKey: "myName") ?? "" }
     static var offer: String { UserDefaults.standard.string(forKey: "offer") ?? defaultOffer }
     static var useAppleAI: Bool { UserDefaults.standard.object(forKey: "useAppleAI") as? Bool ?? true }
+    static var neuralVoice: Bool { UserDefaults.standard.object(forKey: "neuralVoice") as? Bool ?? true }
     static var speechRate: Double { UserDefaults.standard.object(forKey: "speechRate") as? Double ?? 0.5 }
 }

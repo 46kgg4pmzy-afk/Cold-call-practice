@@ -35,6 +35,7 @@ final class CallModel: ObservableObject {
     }
 
     func start() async {
+        NeuralVoices.shared.warmUp([persona])
         micAllowed = await VoiceIO.requestPermissions()
         voice.configureSession()
         started = Date()
